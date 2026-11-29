@@ -639,11 +639,12 @@ sampled shows —. The winner line includes download, upload and jitter when
 those numbers exist. A strict re-check after the scan updates loss and
 latency only; it does not throw away the speed measurements.
 
-`cfscan --direct` applies to these probes as well as to cfst. Proxy variables
-(`HTTP_PROXY`, `HTTPS_PROXY`, `ALL_PROXY`, including `socks5://`) are ignored,
-so a test of the real ISP does not go out through a VPN proxy exported in the
-shell. Without `--direct`, those variables are honoured, which is what cfst
-does.
+With `cfscan --direct`, CFScan's Python probes skip shell proxy settings
+and the CFST subprocess receives no proxy variables. Without that flag,
+the Python jitter and upload probes can use a configured proxy, subject to
+`NO_PROXY`. Upstream CFST v2.3.5 dials candidate addresses directly for HTTPing
+and downloads, so the Python and CFST stages can take different routes.
+Both still follow the system route, including any active VPN tunnel.
 
 ### Results
 
@@ -778,10 +779,12 @@ places if you want it.
 ## Development
 
 ```sh
-python3 -m unittest discover -s tests -t . -v
+python3 -m unittest discover -s tests -t .
 ```
 
-589 tests, on Python 3.9 and newer.
+The test suite supports Python 3.9 and newer. See the
+[engineering protocol](docs/engineering/protocol.md) for Codex roles, test
+conditions, and acceptance criteria.
 
 Run `./dev-link.sh` once and the `cfscan` command reads this folder, so every
 edit is live on the next run (see **Working on the code: the live link**

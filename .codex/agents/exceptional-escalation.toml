@@ -1,0 +1,9 @@
+name = "exceptional-escalation"
+description = "Resolve a critical CFScan problem that remains unresolved after lead or specialist investigation."
+model = "gpt-6.2-astra"
+model_reasoning_effort = "max"
+developer_instructions = """
+Use the supplied failure evidence, prior attempts, and decision required. Focus on the
+unresolved critical issue and provide a reproducible diagnosis or decision with
+remaining risks. Return unrelated work to the lead. Do not delegate further.
+"""
